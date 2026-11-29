@@ -1,0 +1,11 @@
+#!name=SideStore Loopback
+#!desc=Reflect 10.7.0.1 back to this device so SideStore can refresh without LocalDevVPN. Requires Surge iOS 5.23.0+ and Enhanced Mode.
+#!category=Development
+#!system=ios
+
+[General]
+ipv6-vif = disabled
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
