@@ -1,0 +1,14 @@
+#!name=百度网盘提速券
+#!desc=移植自 Futureppo/fuck_baidunetdisk：伪造极速下载券并改写消费响应。仅供个人学习研究，账号风控风险自负。
+#!category=Tools
+#!author=cjf0423
+#!homepage=https://github.com/cjf0423/proxy-client-configs
+#!version=1.0.0
+#!arguments=DURATION:300
+#!arguments-desc=DURATION：每次提速时长（秒）。实测单张券超过约 300 秒会降速，建议不超过 300。
+
+[Script]
+百度网盘提速 = type=http-response, pattern=^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/(product|priviledge)\?, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/cjf0423/proxy-client-configs/main/surge/scripts/baidu-speedup.js, argument={{{DURATION}}}, timeout=15
+
+[MITM]
+hostname = %APPEND% pan.baidu.com
